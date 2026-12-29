@@ -1,0 +1,16 @@
+const assert = require('assert');
+const c = require('./calc.js');
+assert.equal(c.needPerShift(48), 7);
+assert.equal(c.baseStaff(7), 10);
+assert.equal(c.withReserve(10), 12);
+assert.equal(c.baseStaff(7, 6), 9);
+assert.equal(c.withReserve(9), 11);
+assert.equal(c.needPerShift(c.hoursFor(420)), 17);
+assert.equal(c.needPerShift(c.hoursFor(690)), 27);
+assert.deepEqual([6, 7, 8, 9].map((n) => c.shiftLoad(48, n).status), ['deficit', 'balance', 'balance', 'reserve']);
+assert.equal(Math.round(c.DATA.team.perShift * c.DATA.team.activeHours), 57);
+const f = c.flowByWindow(176);
+assert.equal(Math.round(f.evening), 113);
+assert.equal(Math.round(f.eveningPerHour), 28);
+assert.equal(Math.round(f.evening + f.otherPerHour * 20), 176);
+console.log('Расчёты верны');

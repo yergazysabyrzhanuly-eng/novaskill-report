@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>NovaSkill: свой отдел продаж</title>
+<meta name="claude:search" content="Интерактивный лендинг-отчёт о переходе с аутсорсинга на собственный отдел продаж. Читатель переключает месяц и тип воронки, двигает число менеджеров в смене и открывает рекомендацию. Белая страница с кобальтовым первым экраном и фигурками штата. Дашборд, калькулятор штата, sales report.">
+<meta name="description" content="Стоит ли NovaSkill переходить от аутсорсинга к собственному отделу продаж и какой штат нужен.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="doc">NovaSkill. Отчёт для коммерческого директора, июнь–август 2026</p>
+    <div class="hero-grid">
+      <div>
+        <h1>Свой отдел продаж нужен. Подрядчика оставить на дни запусков</h1>
+        <p class="lead">Поток вырос почти вдвое, а первого ответа клиент ждёт 8 ч 40 мин. Для обычного дня хватит 12 своих менеджеров, пики запусков они одни не закроют.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-open-rec aria-controls="rec-body" aria-expanded="false">Показать рекомендацию</button>
+          <a class="btn ghost" href="#calc">Проверить расчёт штата</a>
+        </div>
+      </div>
+      <figure class="staff" aria-label="Штат 12 человек: 7 в смене, 3 на выходном, 2 в резерве">
+        <p class="staff-total"><b>12</b> менеджеров в штате</p>
+        <div class="people" id="people"></div>
+      </figure>
+    </div>
+    <ul class="reasons">
+      <li><b>×1,9</b><span>рост потока: с 92 контактов в день в июне до 176 в августе</span></li>
+      <li><b>6 %</b><span>обращений получают ответ за 15 минут</span></li>
+      <li><b>57 ч</b><span>в день активна команда подрядчика при потребности около 48 ч. Рук хватает, ответ всё равно поздний</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="flow">
+  <div class="wrap">
+    <div class="head">
+      <h2>Обращений стало почти вдвое больше, чем в июне</h2>
+      <div class="seg" role="group" aria-label="Период" id="period">
+        <button type="button" data-v="jun">Июнь</button>
+        <button type="button" data-v="jul">Июль</button>
+        <button type="button" data-v="aug">Август</button>
+      </div>
+    </div>
+    <dl class="kpis" id="kpis" aria-live="polite"></dl>
+    <div class="two">
+      <div>
+        <h3><i class="dot warm"></i>Новые тёплые контакты в день</h3>
+        <div class="bars" id="bars-warm"></div>
+      </div>
+      <div>
+        <h3><i class="dot hot"></i>Горячие заявки в день</h3>
+        <div class="bars" id="bars-hot"></div>
+      </div>
+    </div>
+    <p class="note">Запуск обычно длится 2 дня. Среднее число горячих заявок в дни запуска в данных не указано, есть только пик.</p>
+  </div>
+</section>
+
+<section class="tint" id="speed">
+  <div class="wrap">
+    <h2>Клиенты пишут вечером, а ответа ждут почти 9 часов</h2>
+    <div class="two wide-left">
+      <div>
+        <h3>Контактов в час, <span data-period-in></span></h3>
+        <div class="day" id="day"></div>
+        <p class="note">Среднее по двум окнам: почасовой разбивки в данных нет.</p>
+      </div>
+      <div>
+        <p class="big">8 ч 40 мин</p>
+        <p class="big-cap">медиана первого касания. Заявка, пришедшая в 20:30, при таком ожидании получит ответ около 05:10.</p>
+        <h3>Когда клиент получает ответ</h3>
+        <div class="stack" role="img" aria-label="6 % за 15 минут, ещё 28 % в пределах 3 рабочих часов, 66 % позже">
+          <span style="flex:6" class="s1"></span><span style="flex:28" class="s2">28 %</span><span style="flex:66" class="s3">66 %</span>
+        </div>
+        <ul class="legend">
+          <li><i class="s1"></i>за 15 минут, 6 %</li>
+          <li><i class="s2"></i>до 3 рабочих часов</li>
+          <li><i class="s3"></i>позже</li>
+        </ul>
+        <p>На 65 % входящих сообщений сначала отвечает только автоматика. Человек подключается позже или не подключается вовсе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="funnel-title"></h2>
+      <div class="seg" role="group" aria-label="Тип воронки" id="kind">
+        <button type="button" data-v="warm">Тёплые контакты</button>
+        <button type="button" data-v="hot">Горячие заявки</button>
+      </div>
+    </div>
+    <div class="funnel" id="funnel-rows" aria-live="polite"></div>
+    <p class="insight" id="funnel-note"></p>
+    <p class="note">Конверсии даны за весь период. Число в день: конверсия, умноженная на поток выбранного месяца. Горячие заявки могут входить в тёплые контакты, поэтому две воронки не складываются.</p>
+  </div>
+</section>
+
+<section class="tint" id="team">
+  <div class="wrap">
+    <h2>Часов подрядчика хватает, но ответ всё равно поздний</h2>
+    <div class="two">
+      <div>
+        <h3>Часов в день на всю смену</h3>
+        <div class="bars" id="bars-team"></div>
+        <p>12 менеджеров в штате подрядчика, в среднем 9,2 в смене. По часам этого достаточно для августа, поэтому дело, скорее всего, не в числе людей. Нужен контроль над графиком и очередью заявок.</p>
+        <p class="note">Активность в системах и полезная работа считаются по-разному, сравнение ориентировочное.</p>
+      </div>
+      <div>
+        <h3>На одного менеджера в день</h3>
+        <dl class="facts">
+          <div><dt>попыток звонка</dt><dd>96</dd></div>
+          <div><dt>сообщений</dt><dd>118</dd></div>
+          <div><dt>на телефоне, включая гудки</dt><dd>128 мин</dd></div>
+          <div><dt>зафиксированной активности</dt><dd>6,2 ч</dd></div>
+        </dl>
+        <p>На одну попытку звонка приходится около 80 секунд вместе с гудками. Телефон занимает примерно треть активного времени.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>Сколько менеджеров нужно в смене</h2>
+    <div class="calc">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Какой день считаем" id="dayType">
+          <button type="button" data-v="normal">Обычный день</button>
+          <button type="button" data-v="launch">Запуск</button>
+          <button type="button" data-v="peak">Пик</button>
+        </div>
+        <p id="day-note"></p>
+        <label for="managers">Менеджеров в смене</label>
+        <output id="managers-out" for="managers"></output>
+        <div class="slider">
+          <button type="button" id="minus" aria-label="Убрать одного менеджера">−</button>
+          <input type="range" id="managers" min="4" max="30" step="1" value="7">
+          <button type="button" id="plus" aria-label="Добавить одного менеджера">+</button>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <p class="status" id="status"></p>
+        <p class="load"><b id="load"></b> <span>работы на человека при норме 7 ч</span></p>
+        <div class="gauge" aria-hidden="true"><span id="gauge"></span><i></i></div>
+        <div class="gauge-cap" aria-hidden="true"><span>0 ч</span><span>норма 7 ч</span><span>14 ч</span></div>
+        <dl class="facts" id="calc-facts"></dl>
+        <p id="advice"></p>
+      </div>
+    </div>
+    <h3>Как получился штат 12 человек</h3>
+    <ol class="ladder">
+      <li><b>7</b><strong>в смене каждый день</strong><span>48 ч работы ÷ 7 полезных часов = 6,9</span></li>
+      <li><b>10</b><strong>базовый штат при графике 5/2</strong><span>7 смен × 7 дней ÷ 5 = 9,8</span></li>
+      <li><b>12</b><strong>с резервом 20 %</strong><span>10 × 1,2. На отпуска, болезни и небольшие пики</span></li>
+    </ol>
+    <p class="note">В задании указаны и 6 смен в неделю, и график 5/2. Основной расчёт сделан для 5/2. При 6 сменах понадобится 9 человек, с тем же резервом 11.</p>
+  </div>
+</section>
+
+<section class="rec" id="rec">
+  <div class="wrap">
+    <h2>Рекомендация: переходить поэтапно, за три шага</h2>
+    <p class="lead">Нанять 12 своих менеджеров на ежедневный поток. С подрядчиком сохранить договор на дни запусков.</p>
+    <button class="btn" type="button" data-open-rec data-toggle aria-controls="rec-body" aria-expanded="false">Показать рекомендацию</button>
+    <div id="rec-body" hidden tabindex="-1">
+      <ol class="steps">
+        <li><h3>Пилот на горячих заявках</h3><p>Первые свои менеджеры берут часть вечерних горячих заявок. Остальные ведёт подрядчик, чтобы результат можно было сравнить. Горячие заявки полностью оплачивают 43 из 100, тёплые контакты 7 из 100.</p></li>
+        <li><h3>Перевод ежедневного потока</h3><p>Довести штат до 12, ставить 7 в смену. Большинство выходит на вечер, 1–2 человека утром дожимают вчерашние диалоги.</p></li>
+        <li><h3>Подрядчик только на запуски</h3><p>В средний день запуска нужно 17 человек. Даже если выйдут все 12, не хватит 5. На пике в 690 контактов не хватит 15.</p></li>
+      </ol>
+      <div class="two">
+        <div>
+          <h3>Когда переходить от пилота дальше</h3>
+          <ul class="list">
+            <li>Не менее 60 % вечерних заявок получают ответ за 15 минут, сейчас 6 % по всем обращениям.</li>
+            <li>Полная оплата горячих заявок не ниже нынешних 43 %.</li>
+            <li>Стоимость оплаченного заказа не выше, чем у подрядчика.</li>
+          </ul>
+          <p class="note">Порог 60 % предложен в этом отчёте, его стоит согласовать до старта.</p>
+        </div>
+        <div>
+          <h3>Чего данные не показывают</h3>
+          <ul class="list">
+            <li>Затраты на подрядчика и на своих. Экономию этот отчёт не обещает.</li>
+            <li>Насколько быстрый ответ поднимет конверсию. Это проверит пилот.</li>
+            <li>Трудозатраты в дни запуска. Они посчитаны пропорционально потоку августа.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details>
+      <summary>Исходные данные и допущения</summary>
+      <table>
+        <thead><tr><th>Период</th><th>Тёплые в день</th><th>Горячие в день</th></tr></thead>
+        <tbody>
+          <tr><td>Июнь</td><td>92</td><td>9</td></tr>
+          <tr><td>Июль</td><td>127</td><td>14</td></tr>
+          <tr><td>Август</td><td>176</td><td>18</td></tr>
+          <tr><td>День запуска, среднее</td><td>420</td><td>нет данных</td></tr>
+          <tr><td>Максимум за день</td><td>690</td><td>86</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Этап воронки</th><th>Из 100 тёплых</th><th>Из 100 горячих</th></tr></thead>
+        <tbody>
+          <tr><td>Начали диалог</td><td>64</td><td>82</td></tr>
+          <tr><td>Оформили заказ или внесли деньги</td><td>18</td><td>61</td></tr>
+          <tr><td>Полностью оплатили за 14 дней</td><td>7</td><td>43</td></tr>
+        </tbody>
+      </table>
+      <ul class="list">
+        <li>48 часов полезной работы в день отнесены к потоку августа.</li>
+        <li>Часы для запуска: 48 × 420 ÷ 176 ≈ 115 ч, для пика: 48 × 690 ÷ 176 ≈ 188 ч.</li>
+        <li>Статус в калькуляторе: дефицит при загрузке выше 100 %, баланс от 85 до 100 %, резерв ниже 85 %.</li>
+        <li>Резерв 20 % взят как допущение отчёта.</li>
+        <li>57 ч активности подрядчика: 9,2 менеджера × 6,2 ч.</li>
+      </ul>
+    </details>
+    <p>NovaSkill и все цифры вымышлены для тестового задания.</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
